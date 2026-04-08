@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropical Paradise Pet Center — Minerva, Ohio</title>
+<link href="https://fonts.googleapis.com/css2?family=Yeseva+One&family=Jost:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+:root{--bg:#F2FBF8;--dark:#030E0A;--teal:#0A7860;--teal-l:#0E9878;--coral:#E05A30;--coral-l:#F07848;--gold:#C89818;--gold-l:#E8B830;--cream:#E8F8F2;--text:#030E0A;--muted:#3A6858;--white:#F8FFFC}
+body{font-family:'Jost',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+nav{position:fixed;top:0;width:100%;z-index:200;padding:1rem 5rem;display:flex;justify-content:space-between;align-items:center;background:rgba(242,251,248,.97);backdrop-filter:blur(14px);border-bottom:3px solid var(--teal)}
+.logo{font-family:'Yeseva One',serif;font-size:1.2rem;color:var(--teal)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--muted);font-size:.82rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-btn{background:var(--teal);color:white;padding:.65rem 1.8rem;text-decoration:none;font-size:.82rem;font-weight:500;transition:all .25s}
+.nav-btn:hover{background:var(--dark);transform:translateY(-2px)}
+/* HERO — tropical bold */
+.hero{min-height:100vh;padding-top:72px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8rem 3rem 5rem;background:var(--teal)}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 60%,rgba(224,90,48,.2),transparent 50%),radial-gradient(ellipse at 70% 20%,rgba(200,152,24,.1),transparent 45%)}
+.h-eyebrow{position:relative;display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:50px;padding:.5rem 1.5rem;font-size:.72rem;color:white;font-weight:500;letter-spacing:2px;text-transform:uppercase;margin-bottom:2.5rem;animation:grow .7s ease both}
+.hero h1{position:relative;font-family:'Yeseva One',serif;font-size:clamp(2.8rem,6.5vw,6.5rem);color:white;line-height:.92;margin-bottom:1rem;animation:grow .7s ease both .1s}
+.hero h1 .coral{color:var(--gold-l)}
+.hero-sub{position:relative;font-size:1.2rem;color:rgba(255,255,255,.55);font-style:italic;margin-bottom:1.5rem;animation:grow .7s ease both .2s}
+.hero p{position:relative;max-width:520px;color:rgba(255,255,255,.65);font-size:.97rem;line-height:1.9;margin-bottom:3.5rem;font-weight:300;animation:grow .7s ease both .3s}
+.hero-btns{position:relative;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:grow .7s ease both .4s}
+.btn-c{background:var(--coral);color:white;padding:1.2rem 3rem;text-decoration:none;font-weight:500;font-size:.95rem;transition:all .3s;box-shadow:0 10px 30px rgba(224,90,48,.4)}
+.btn-c:hover{background:var(--coral-l);transform:translateY(-3px)}
+.btn-w{border:1px solid rgba(255,255,255,.3);color:rgba(255,255,255,.85);padding:1.2rem 2.5rem;text-decoration:none;font-weight:300;font-size:.95rem;transition:all .3s}
+.btn-w:hover{background:rgba(255,255,255,.09)}
+/* STATS */
+.stats-bar{background:var(--gold);padding:1.2rem 5rem;display:flex;justify-content:space-around;flex-wrap:wrap;gap:1.5rem}
+.sb{text-align:center}
+.sb-n{font-family:'Yeseva One',serif;font-size:1.8rem;color:var(--dark)}
+.sb-l{font-size:.68rem;text-transform:uppercase;letter-spacing:2px;color:rgba(12,56,40,.55);margin-top:.2rem}
+/* ABOUT */
+.about{padding:9rem 6rem;display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;background:var(--white)}
+.sl{font-size:.62rem;letter-spacing:5px;text-transform:uppercase;color:var(--coral);font-weight:700;margin-bottom:1rem;display:block}
+.sh{font-family:'Yeseva One',serif;font-size:clamp(2.2rem,3.8vw,3.5rem);color:var(--dark);line-height:1;margin-bottom:1.5rem}
+.sh span{color:var(--teal)}
+.about p{color:var(--muted);line-height:1.95;margin-bottom:1rem;font-weight:300}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1.5rem}
+.feat{background:var(--cream);padding:1.3rem;border-radius:12px;border-bottom:3px solid transparent;transition:all .3s}
+.feat:hover{border-color:var(--teal)}
+.feat-e{font-size:1.5rem;margin-bottom:.4rem;display:block}
+.feat-t{font-weight:700;font-size:.85rem;color:var(--dark);margin-bottom:.2rem}
+.feat-d{font-size:.78rem;color:var(--muted);font-weight:300;line-height:1.5}
+.qc{background:var(--dark);border-radius:20px;padding:3.5rem;position:relative;overflow:hidden}
+.qcs{color:var(--gold-l);letter-spacing:4px;margin-bottom:1.5rem}
+.qqt{font-style:italic;color:rgba(255,255,255,.78);line-height:1.8;margin-bottom:2rem}
+.qqa{display:flex;align-items:center;gap:1rem}
+.q-av{width:46px;height:46px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+.q-nm{color:white;font-weight:700;font-size:.9rem}
+.q-wh{color:rgba(255,255,255,.3);font-size:.72rem}
+/* ANIMALS */
+.animals{padding:9rem 6rem;background:var(--cream)}
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:5rem}
+.ac{background:white;border-radius:16px;padding:2.5rem;text-align:center;border:2px solid transparent;transition:all .35s}
+.ac:hover{border-color:rgba(10,120,96,.2);transform:translateY(-8px);box-shadow:0 24px 60px rgba(10,120,96,.1)}
+.ac-e{font-size:2.8rem;margin-bottom:1rem;display:block}
+.ac-n{font-family:'Yeseva One',serif;font-size:1.1rem;color:var(--dark);margin-bottom:.5rem}
+.ac-d{color:var(--muted);font-size:.85rem;line-height:1.7;font-weight:300}
+.ac-tag{display:inline-block;background:var(--teal);color:white;font-size:.6rem;font-weight:700;text-transform:uppercase;padding:.25rem .8rem;border-radius:50px;margin-bottom:.8rem}
+/* CONTACT */
+.contact{padding:9rem 6rem;background:var(--teal);display:grid;grid-template-columns:1fr 1fr;gap:8rem}
+.contact h2{font-family:'Yeseva One',serif;font-size:clamp(2.2rem,3.8vw,3.5rem);color:white;line-height:1;margin-bottom:1rem}
+.contact>div>p{color:rgba(255,255,255,.65);line-height:1.9;margin-bottom:2rem;font-weight:300}
+.cl{display:flex;flex-direction:column;gap:1rem}
+.ci{display:flex;align-items:center;gap:1rem;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:1.3rem 1.8rem;transition:all .25s}
+.ci:hover{background:rgba(255,255,255,.18);transform:translateX(4px)}
+.ci-i{width:44px;height:44px;border-radius:10px;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;color:white;font-size:1.1rem;flex-shrink:0}
+.ci-l{font-size:.62rem;color:rgba(255,255,255,.45);text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.ci-v{color:white;font-size:.9rem;margin-top:.2rem;font-weight:700}
+.hcard{background:rgba(0,0,0,.2);border-radius:20px;padding:3rem}
+.hcard h3{font-family:'Yeseva One',serif;font-size:1.4rem;color:var(--gold-l);margin-bottom:2rem}
+.hr{display:flex;justify-content:space-between;padding:.9rem 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.hr:last-of-type{border:none}
+.hd{color:rgba(255,255,255,.4)}
+.ht{color:var(--gold-l);font-weight:700}
+.hcl{color:rgba(255,255,255,.15)}
+.cta-b{display:block;text-align:center;background:var(--coral);color:white;padding:1.2rem;border-radius:12px;text-decoration:none;font-weight:700;font-size:.95rem;margin-top:2.5rem;transition:all .3s}
+.cta-b:hover{background:var(--coral-l);transform:translateY(-2px)}
+footer{background:var(--dark);border-top:3px solid var(--teal);padding:2.5rem 6rem;display:flex;justify-content:space-between;align-items:center}
+.fl{font-family:'Yeseva One',serif;font-size:1.1rem;color:white}
+.fl span{color:var(--gold-l)}
+.fc{color:rgba(255,255,255,.3);font-size:.75rem}
+.fls{display:flex;gap:2rem}
+.fls a{color:rgba(255,255,255,.35);text-decoration:none;font-size:.75rem;transition:color .2s}
+.fls a:hover{color:var(--gold-l)}
+@keyframes grow{from{opacity:0;transform:scale(.97) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+@media(max-width:960px){nav{padding:1rem 1.5rem}.nav-links{display:none}.hero{padding:5rem 1.5rem 3rem}.stats-bar{padding:1.5rem}.about,.contact{grid-template-columns:1fr;padding:5rem 1.5rem;gap:3rem}.feats{grid-template-columns:1fr 1fr}.animals{padding:5rem 1.5rem}.ag{grid-template-columns:1fr 1fr}footer{flex-direction:column;gap:1rem;text-align:center;padding:2rem 1.5rem}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="logo">Tropical Paradise Pet Center</div>
+  <ul class="nav-links"><li><a href="#about">About</a></li><li><a href="#animals">Animals</a></li><li><a href="#contact">Visit</a></li></ul>
+  <a href="tel:13308686265" class="nav-btn">📞 (330) 868-6265</a>
+</nav>
+<section class="hero">
+  <div class="h-eyebrow">🦜 Minerva, Ohio · 50 Years in Business</div>
+  <h1>Tropical<br>Paradise<br><span class="coral">Pet Center</span></h1>
+  <p class="hero-sub">50 years. Thousands of happy pets.</p>
+  <p>4.8 stars. 232 reviews. Ohio's most loved independent pet store. Birds, fish, lizards, reptiles and everything they need — plus an owner who goes above and beyond every single time.</p>
+  <div class="hero-btns">
+    <a href="#animals" class="btn-c">🦜 See Our Animals</a>
+    <a href="#contact" class="btn-w">📍 Find Us</a>
+  </div>
+</section>
+<div class="stats-bar">
+  <div class="sb"><div class="sb-n">4.8 ⭐</div><div class="sb-l">Google Rating</div></div>
+  <div class="sb"><div class="sb-n">50 Years</div><div class="sb-l">In Business</div></div>
+  <div class="sb"><div class="sb-n">232+</div><div class="sb-l">Happy Reviews</div></div>
+  <div class="sb"><div class="sb-n">Sherry</div><div class="sb-l">Expert Owner</div></div>
+</div>
+<section class="about" id="about">
+  <div>
+    <span class="sl">Our Story</span>
+    <h2 class="sh">50 Years of <span>Tropical Love</span></h2>
+    <p>Sherry has been caring for exotic animals and helping pet lovers in Minerva, Ohio for 50 years. Her knowledge is exceptional, her care is genuine — and customers drive hours to shop here.</p>
+    <p>"50 years of business — that should say everything." Hundreds of happy birds, fish, reptiles and families who trust Tropical Paradise completely.</p>
+    <div class="feats">
+      <div class="feat"><span class="feat-e">🦜</span><div class="feat-t">Beautiful Birds</div><div class="feat-d">Rare, well-cared-for birds of all kinds</div></div>
+      <div class="feat"><span class="feat-e">🐠</span><div class="feat-t">Exotic Fish</div><div class="feat-d">Puffer fish and rare species you won't find elsewhere</div></div>
+      <div class="feat"><span class="feat-e">🦎</span><div class="feat-t">Reptiles & Lizards</div><div class="feat-d">Expert care and guidance for every reptile</div></div>
+      <div class="feat"><span class="feat-e">❤️</span><div class="feat-t">Expert Sherry</div><div class="feat-d">50 years of genuine passion for animals</div></div>
+    </div>
+  </div>
+  <div class="qc">
+    <div class="qcs">★★★★★</div>
+    <p class="qqt">"Sherry has exceptional knowledge and truly cares about her furry, feathery and finned friends. She has years of experience and goes above and beyond to take care of not only the customer but the treasures we call pets."</p>
+    <div class="qqa"><div class="q-av">M</div><div><div class="q-nm">Maria K.</div><div class="q-wh">Google Review · Minerva, OH</div></div></div>
+  </div>
+</section>
+<section class="animals" id="animals">
+  <div style="text-align:center">
+    <span class="sl">What We Stock</span>
+    <h2 class="sh" style="text-align:center;font-family:'Yeseva One',serif">Ohio's Most <span>Exotic</span> Pet Store</h2>
+  </div>
+  <div class="ag">
+    <div class="ac"><span class="ac-tag">🦜 Featured</span><span class="ac-e">🦜</span><div class="ac-n">Exotic Birds</div><div class="ac-d">Beautiful, well-socialised birds — parrots, parakeets and rare species</div></div>
+    <div class="ac"><span class="ac-tag">🐠 Specialist</span><span class="ac-e">🐡</span><div class="ac-n">Rare Fish</div><div class="ac-d">Puffer fish and rare aquatic species — even pet them when big enough!</div></div>
+    <div class="ac"><span class="ac-tag">🦎 Exotic</span><span class="ac-e">🦎</span><div class="ac-n">Reptiles & Lizards</div><div class="ac-d">Expert guidance for every reptile — Sherry knows them all</div></div>
+    <div class="ac"><span class="ac-tag">🛒 Full Range</span><span class="ac-e">🛒</span><div class="ac-n">Pet Supplies</div><div class="ac-d">Everything your exotic pet needs — food, tanks, accessories</div></div>
+    <div class="ac"><span class="ac-tag">💬 Expert</span><span class="ac-e">💬</span><div class="ac-n">Expert Advice</div><div class="ac-d">50 years of knowledge — Sherry answers every question</div></div>
+    <div class="ac"><span class="ac-tag">❤️ Special</span><span class="ac-e">🌟</span><div class="ac-n">50 Years Strong</div><div class="ac-d">Ohio's most trusted independent pet store — going strong since day one</div></div>
+  </div>
+</section>
+<section class="contact" id="contact">
+  <div>
+    <span class="sl" style="color:rgba(200,152,24,.7)">Find Us</span>
+    <h2>Visit Tropical Paradise in Minerva</h2>
+    <p>On South West Street in Minerva, Ohio. Open Tuesday to Saturday. Come in and meet Sherry — 50 years of passion are waiting to help you find the perfect pet.</p>
+    <div class="cl">
+      <div class="ci"><div class="ci-i">📍</div><div><div class="ci-l">Address</div><div class="ci-v">202 S West St, Minerva, OH 44657</div></div></div>
+      <div class="ci"><div class="ci-i">📞</div><div><div class="ci-l">Phone</div><div class="ci-v">(330) 868-6265</div></div></div>
+    </div>
+  </div>
+  <div>
+    <div class="hcard">
+      <h3>Opening Hours</h3>
+      <div class="hr"><span class="hd">Monday</span><span class="hcl">Closed</span></div>
+      <div class="hr"><span class="hd">Tue · Thu · Fri · Sat</span><span class="ht">10:00 AM – 5:00 PM</span></div>
+      <div class="hr"><span class="hd">Wednesday</span><span class="hcl">Closed</span></div>
+      <div class="hr"><span class="hd">Sunday</span><span class="hcl">Closed</span></div>
+      <a href="tel:13308686265" class="cta-b">📞 Call (330) 868-6265</a>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="fl">Tropical Paradise <span>Pet Center</span></div>
+  <div class="fc">© 2025 Tropical Paradise Pet Center · Minerva, Ohio · All rights reserved.</div>
+  <div class="fls"><a href="#about">About</a><a href="#animals">Animals</a><a href="#contact">Contact</a></div>
+</footer>
+</body>
+</html>
